@@ -1,0 +1,10 @@
+    Word Chain Game GUI Notes
+
+Components :
+- Game Screen
+- Terminal Frame
+    - Entry
+    - Status Bar
+
+- Command Parser
+- Command Reader

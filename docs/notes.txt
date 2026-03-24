@@ -1,0 +1,86 @@
+    Word Chain Game Notes
+
+Description :
+- Players make moves one after another;
+- Each player inputs a word that starts with the last move word's last letter;
+- Unique words;
+- Interface:
+    1. Ask who's playing;
+        - each name must be valid :
+            1. must contain only letters, digits, '_', '-';
+            2. must start with a letter or '_';
+        - names are separated by spaces;
+    2. Play: ask a word to input, then go to the next player;
+       Some messages are possible;
+    3. End: display game results;
+
+Questions :
+- Need Rounds?
+- Who is the winner?
+    a) the only one who left;
+    b) who scored more than others; Score? By word lengths?
+- How does a player leave the game?
+    a) when the player can't make the move;
+    b) can't make the move, but needs to wait the next players within the current round;
+- [General] Multiple games in just one program execution?
+- [General] Terminal (CLI) vs GUI?
+- [version 1.0] Word validation?
+    a) according to a dictionary;
+    b) a survey: ask other players if they agree the word is correct;
+    c) no validation;
+- [General] Player Mode & Admin Mode?
+- [General] How to test the app?
+
+Requirements :
+- [General] [version 1.0] Computer as a player, bots;
+- [General] Saving the game and coming back later to continue;
+- [General] [version 1.0] Canceling the last move;
+- Adding/removing move numbers;
+- [GUI] Search Field/Entry, where user can search for a word in the game;
+- [GUI] Command Entry, where user can enter commands to manage the game;
+- [GUI] Info Space/Screen for displaying some commands' output, like The Game Rules or some info;
+- Move Timer: time limit on making a move;
+
+Requirements 0.1 :
+- "Description" section;
+  Basic functionality, validation rules;
+- 3 attempts to make a move;
+  Or possibility to specify the number of attempts, 3 is the default;
+- Stopping the game, without need to wait for the end;
+    - CLI : when enter '.' symbol;
+    - GUI : when run a command 'stop';
+- Leaving the game, giving up;
+    - CLI : when enter '-' symbol;
+
+
+Terms :
+- Player Input
+- Player Name
+
+
+Program Description :
+- run_game function;
+    Arguments :
+      - Input Data Manager :
+        Provides data to the function;
+        When the function says "I need some input now!",
+        it gets the data from the idm object;
+        Implemented like an abstract class;
+      - Output Data Manager :
+        Gets data from the function;
+        When the function says "I need to give this away!",
+        it writes the data to the odm object;
+        It can be used for displaying the game on a screen;
+        Implemented like an abstract class;
+- run_game's frontends/users :
+    - CLI;
+    - GUI;
+    - Testers;
+- Cautions :
+    - Do not update GUI directly from the secondary thread (Game Thread);
+
+
+Commands :
+- set-prompt
+- delete/undo-last-move
+- set-attempts
